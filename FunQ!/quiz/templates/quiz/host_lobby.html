@@ -1,0 +1,186 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Host Lobby • {{ game.quiz.title }}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("{% static 'images/lobby-bg.jpg' %}") no-repeat center center / cover; /* ✅ background image */
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85); /* glass effect */
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    p {
+      font-size: 16px;
+      margin: 10px 0;
+      color: #555;
+    }
+
+    .code {
+      font-size: 48px;
+      letter-spacing: 8px;
+      font-weight: 900;
+      margin: 20px 0;
+      color: #ff3385;
+    }
+
+    h3 {
+      margin-top: 20px;
+      color: #333;
+    }
+
+    .players {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: .5rem .9rem;
+      border: 1px solid #ff99cc;
+      border-radius: 999px;
+      margin: .3rem;
+      background: #ffe6f2;
+      font-weight: bold;
+      color: #333;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: .7rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: none;
+      background: #ff99cc;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background .3s;
+    }
+
+    button:hover:not([disabled]) {
+      background: #ff3385;
+    }
+
+    button[disabled] {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #msg {
+      margin-top: 12px;
+      color: #b00020;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Hosting: {{ game.quiz.title }}</h1>
+    <p>Share this room code with players:</p>
+    <div class="code" id="roomCode">{{ game.code }}</div>
+
+    <h3>Players (<span id="playerCount">0</span>)</h3>
+    <div id="playerList" class="players"></div>
+
+    <button id="startBtn" disabled>Start Game</button>
+    <div id="msg"></div>
+  </div>
+
+  <script>
+    const code = "{{ game.code }}";
+    const playerList = document.getElementById("playerList");
+    const playerCount = document.getElementById("playerCount");
+    const startBtn = document.getElementById("startBtn");
+    const msg = document.getElementById("msg");
+
+    function getCookie(name) {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(';').shift();
+    }
+    const csrftoken = getCookie("csrftoken");
+
+    async function refreshLobby() {
+      try {
+        const res = await fetch(`/game/${code}/players.json?ts=${Date.now()}`, { credentials: "same-origin" });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        playerList.innerHTML = "";
+        data.players.forEach(p => {
+          const span = document.createElement("span");
+          span.className = "pill";
+          span.textContent = p.nickname;
+          playerList.appendChild(span);
+        });
+        playerCount.textContent = data.count;
+
+        startBtn.disabled = data.count === 0;
+
+        if (data.q_index >= 1) {
+          window.location.href = `/game/${code}/host_screen/`;
+        }
+      } catch (e) {
+        console.error("Error refreshing lobby", e);
+      }
+    }
+
+    setInterval(refreshLobby, 1000);
+    refreshLobby();
+
+
+    startBtn.addEventListener("click", async () => {
+      msg.textContent = "";
+      startBtn.disabled = true;
+      try {
+        const res = await fetch(`/game/${code}/start/`, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "X-CSRFToken": csrftoken
+          }
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          msg.textContent = "Failed to start the game. " + (data.message || `HTTP ${res.status}`);
+          startBtn.disabled = false;
+        } else {
+          msg.textContent = "Game started!";
+          window.location.href = data.redirect;
+        }
+      } catch (e) {
+        msg.textContent = "Network error while starting the game.";
+        startBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

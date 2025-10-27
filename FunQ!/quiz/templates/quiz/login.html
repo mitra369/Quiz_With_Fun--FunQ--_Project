@@ -1,0 +1,67 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - FunQ!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="icon" href="{% static 'images/FunQ.png' %}">
+</head>
+
+<body>
+    <header>
+        
+        <a href="{% url 'quiz:home' %}" >
+        <img src="{% static 'images/FunQ.png' %}" alt="FunQ!" class="logo"></a>
+        <a href="{% url 'quiz:signup' %}" class="signup-btn">Sign Up</a>
+    </header>
+
+    <div class="login-box">
+        <!-- {% if messages %}
+            {% for message in messages %}
+                <div class="flash flash-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %} -->
+
+        <h2>Log in</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <button type="submit" class="login-btn">Log in</button>
+        </form>
+
+        <div class="divider"><span>or</span></div>
+
+        <div class="social-login">
+            <button><img src="https://img.icons8.com/color/16/000000/google-logo.png" /> Continue with Google</button>
+            <button><img src="https://img.icons8.com/color/16/000000/windows-10.png" /> Continue with Microsoft</button>
+            <button><img src="https://img.icons8.com/ios-filled/16/000000/mac-os.png" /> Continue with Apple</button>
+            <button><img src="https://img.icons8.com/color/16/000000/c.png" /> Continue with Clever</button>
+        </div>
+
+        <div class="signup-text">
+            Don’t have an account? <a href="{% url 'quiz:signup' %}">Sign up</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            By signing up, you accept our <a href="#">Terms and conditions</a>.
+            Please read our <a href="#">Privacy Notice</a>.
+        </p>
+        <div class="copyright">
+            FunQ! © 2025. All Rights Reserved
+        </div>
+    </footer>
+
+</body>
+
+</html>

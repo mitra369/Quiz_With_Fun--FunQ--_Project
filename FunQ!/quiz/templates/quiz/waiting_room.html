@@ -1,0 +1,37 @@
+{% load static %}
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiting Room - Game {{ game.code }}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Waiting Room</h1>
+        <p>Game Code: <strong>{{ game.code }}</strong></p>
+    </header>
+
+    <main>
+        <h3>Your Nickname:</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="nickname" placeholder="Enter your nickname" required>
+            <button type="submit">Join Game</button>
+        </form>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        <footer>
+            <p>&copy; 2025 Kahoot Clone</p>
+        </footer>
+    </main>
+</body>
+</html>

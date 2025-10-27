@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Host</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      font-family: system-ui, Arial, sans-serif;
+       background: url("{% static 'images/lobby-bg.jpg' %}") no-repeat center center / cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .top-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 20px;
+      position: relative;
+    }
+
+   .timer-circle {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: white;
+  color: #ff3333; /* bright red */
+  font-weight: bold;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  animation: pulse 1s infinite;
+  border: 3px solid #ff3333;
+  text-shadow: 0 0 6px rgba(255, 51, 51, 0.5);
+}
+
+
+    .question-box {
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      font-size: 28px;
+      font-weight: bold;
+      padding: 25px 40px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      padding: 40px 30px;
+    }
+
+    .option {
+      padding: 25px;
+      border-radius: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      color: white;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      transform: scale(1.05);
+    }
+
+    .options .option:nth-child(1) { background-color: #ff4d4d; }   /* Red */
+    .options .option:nth-child(2) { background-color: #3399ff; }   /* Blue */
+    .options .option:nth-child(3) { background-color: #ffcc00; color: #333; } /* Yellow */
+    .options .option:nth-child(4) { background-color: #33cc99; }   /* Green */
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    @media (max-width: 700px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .question-box {
+        font-size: 22px;
+        padding: 20px;
+      }
+
+      .timer-circle {
+        width: 50px;
+        height: 50px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-section">
+    <div class="timer-circle" id="timeLeft">{{ time_limit }}</div>
+    <div class="question-box">
+      {{ question.text }}
+    </div>
+  </div>
+
+  <div class="options">
+    {% for option in options %}
+      <div class="option">{{ option.text }}</div>
+    {% endfor %}
+  </div>
+
+  <script>
+    let timeLeft = {{ time_limit }};
+    const timerElement = document.getElementById("timeLeft");
+
+    const countdown = setInterval(() => {
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        window.location.href = "/game/{{ game.code }}/host_leaderboard/";
+      } else {
+        timeLeft -= 1;
+        timerElement.textContent = timeLeft;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

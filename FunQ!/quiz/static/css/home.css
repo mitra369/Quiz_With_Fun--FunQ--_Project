@@ -1,0 +1,171 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #fff;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px 0 18px;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: 45px;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: #222;
+  font-size: 1.15em;
+  transition: color 0.2s;
+}
+
+nav a.signup {
+  background: #ffb3e6;
+  color: #222;
+  padding: 8px 20px;
+  border-radius: 7px;
+  border: 1px solid #b87cff30;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+nav a.signup:hover {
+  background: #ff94d6;
+}
+
+main {
+  background: #f9b7f7;
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h1 {
+  margin-top: 18px;
+  margin-bottom: 34px;
+  font-size: 2.2em;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.brand {
+  color: #9222a0;
+}
+
+.mission-vision {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 38px;
+  margin: 0 auto;
+  max-width: 950px;
+  padding: 20px 0 30px 0;
+}
+
+.card {
+  background: #fff;
+  box-shadow: 0 3px 14px 0 #d2b3f24d;
+  border-radius: 10px;
+  padding: 22px 18px 18px 18px;
+  max-width: 370px;
+  text-align: left;
+  min-width: 290px;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #252525;
+  letter-spacing: 1px;
+}
+
+.divider {
+  width: 2px;
+  background: #222;
+  border-radius: 1px;
+  height: 165px;
+  margin-top: 18px;
+}
+
+footer {
+  background: #333;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.contact-section {
+  display: flex;
+  justify-content: space-around;
+  padding: 28px 0 12px 0;
+  font-size: 1.13em;
+}
+
+.contact-section h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 1.3em;
+  font-weight: 500;
+}
+
+.contact-section p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.copyright {
+  text-align: center;
+  background: #000;
+  padding: 10px 0 10px 0;
+  font-size: 1.09em;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 800px) {
+  .mission-vision {
+    flex-direction: column;
+    align-items: center;
+  }
+  .divider {
+    display: none;
+  }
+  .card {
+    margin-bottom: 18px;
+    width: 85vw;
+    min-width: unset;
+    max-width: 95vw;
+  }
+  .contact-section {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}

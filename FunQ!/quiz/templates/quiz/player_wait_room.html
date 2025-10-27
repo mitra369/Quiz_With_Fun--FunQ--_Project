@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Player Waiting Room</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("{% static 'images/lobby-bg.jpg' %}") no-repeat center center / cover;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    p {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #444;
+    }
+
+    strong {
+      color: #ff3385;
+    }
+
+    .loading {
+      margin-top: 20px;
+      font-size: 16px;
+      color: #777;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>⏳ Waiting for the game to start...</h1>
+    <p>Game Code: <strong>{{ game.code }}</strong></p>
+    <p>Player: <strong>{{ player.nickname }}</strong></p>
+    <p class="loading">Waiting for host to start...</p>
+
+    <footer>
+      &copy; 2025 FunQ!
+    </footer>
+  </div>
+
+  <script>
+    const gameCode = "{{ game.code }}";  
+    const playerId = "{{ player.id }}";  
+
+    function checkGameStatus() {
+      fetch(`/game/${gameCode}/check_status/`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.is_started) {
+            window.location.href = `/game/${gameCode}/player_screen/${playerId}/`;
+          }
+        })
+        .catch(error => {
+          console.error("Error checking game status:", error);
+        });
+    }
+
+    // Poll every 1s (1000 ms)
+    setInterval(checkGameStatus, 10);
+  </script>
+</body>
+</html>

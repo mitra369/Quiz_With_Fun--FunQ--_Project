@@ -1,0 +1,32 @@
+{% load static %}
+
+
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Waiting Room</title>
+</head>
+<body>
+  <h1>Hi {{ player.nickname }} 👋</h1>
+  <p>Room: <strong>{{ game.code }}</strong></p>
+  <p>Waiting for the host to start…</p>
+
+  <script>
+    const code = "{{ game.code }}";
+    const me = {{ player.id }};
+    async function poll(){
+      const res = await fetch(`/game/${code}/players.json?ts=`+Date.now());
+      if(!res.ok) return;
+      const data = await res.json();
+      if (data.q_index >= 1) {
+        // next: player question page (Task 3); for now keep polling
+        // window.location.href = `/play/${code}/q/${data.q_index}/?me=${me}`;
+      }
+    }
+    setInterval(poll, 1000);
+    poll();
+  </script>
+</body>
+</html>

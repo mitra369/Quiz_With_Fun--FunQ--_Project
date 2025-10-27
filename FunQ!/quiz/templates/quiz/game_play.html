@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Play - SQL Exam</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="game-container">
+        <header>
+            <h1>SQL Exam Game</h1>
+            <p>Room Code: <strong>{{ room_code }}</strong></p>
+        </header>
+
+        <section id="question-section">
+            <h2 id="question-title">Loading Question...</h2>
+            <div id="question-timer">
+                <span>Time Remaining: <span id="timer">00:00</span></span>
+            </div>
+            <div id="question-options">
+                <!-- Options will be populated here by JavaScript -->
+            </div>
+        </section>
+
+        <section id="player-section">
+            <h2>Players</h2>
+            <ul id="player-list">
+                <!-- Player list will be populated here -->
+            </ul>
+        </section>
+
+        <section id="leaderboard-section">
+            <h2>Leaderboard</h2>
+            <table id="leaderboard">
+                <thead>
+                    <tr>
+                        <th>Player</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Leaderboard will be populated here -->
+                </tbody>
+            </table>
+        </section>
+
+        <section id="game-controls">
+            <button id="start-game-btn">Start Game</button>
+            <button id="next-btn" disabled>Next Question</button>
+        </section>
+    </div>
+
+    <!-- Include JavaScript file -->
+    <script src="{% static 'js/game.js' %}"></script>
+
+    <script>
+        // Sample data for players (this will be dynamically updated by JavaScript)
+        const players = [{ "name": "Siam", "score": 0 }];
+        const roomCode = "{{ room_code }}";
+
+        document.getElementById('start-game-btn').addEventListener('click', startGame);
+        document.getElementById('next-btn').addEventListener('click', nextQuestion);
+
+        function startGame() {
+            // Placeholder to start the game
+            alert('Game Started!');
+            // Change button text after starting the game
+            document.getElementById('start-game-btn').disabled = true;
+            document.getElementById('next-btn').disabled = false;
+
+            // Fetch first question (AJAX or API call to backend)
+            fetchQuestion();
+        }
+
+        function fetchQuestion() {
+            // This would usually be an AJAX call to fetch the question and options
+            const question = "What is SQL?";
+            const options = ["Structured Query Language", "Simple Question Language", "Standard Query Language", "Systematic Query Logic"];
+
+            document.getElementById('question-title').innerText = question;
+            document.getElementById('timer').innerText = "00:30"; // Timer, 30 seconds
+            const optionsContainer = document.getElementById('question-options');
+            optionsContainer.innerHTML = '';
+
+            options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.classList.add('option-btn');
+                button.innerText = option;
+                button.onclick = function () { submitAnswer(option); };
+                optionsContainer.appendChild(button);
+            });
+
+            startTimer(30);
+        }
+
+        function startTimer(seconds) {
+            let timer = seconds;
+            const timerDisplay = document.getElementById('timer');
+            const interval = setInterval(function () {
+                const minutes = Math.floor(timer / 60);
+                const seconds = timer % 60;
+                timerDisplay.innerText = `${minutes}:${seconds < 10 ? '0' + seconds : seconds}`;
+                timer--;
+
+                if (timer < 0) {
+                    clearInterval(interval);
+                    alert('Time is up!');
+                    showLeaderboard();
+                }
+            }, 1000);
+        }
+
+        function submitAnswer(selectedAnswer) {
+            // Handle the submission of the answer
+            alert('Answer Submitted: ' + selectedAnswer);
+            // Update score for the player
+            players[0].score += 10;
+            showLeaderboard();
+        }
+
+        function showLeaderboard() {
+            const leaderboardTable = document.getElementById('leaderboard').getElementsByTagName('tbody')[0];
+            leaderboardTable.innerHTML = '';
+            players.forEach(player => {
+                const row = leaderboardTable.insertRow();
+                row.insertCell(0).innerText = player.name;
+                row.insertCell(1).innerText = player.score;
+            });
+        }
+
+        function nextQuestion() {
+            fetchQuestion();
+        }
+
+        // Initialize the game with players
+        function updatePlayerList() {
+            const playerListContainer = document.getElementById('player-list');
+            playerListContainer.innerHTML = '';
+            players.forEach(player => {
+                const playerItem = document.createElement('li');
+                playerItem.innerText = player.name;
+                playerListContainer.appendChild(playerItem);
+            });
+        }
+
+        // Initialize player list
+        updatePlayerList();
+    </script>
+</body>
+</html>

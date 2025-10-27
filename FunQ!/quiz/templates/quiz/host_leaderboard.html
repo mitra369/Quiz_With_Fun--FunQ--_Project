@@ -1,0 +1,154 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Host Leaderboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: url("{% static 'images/tropical-beach.jpg' %}") no-repeat center center / cover;
+      min-height: 100vh;
+      padding: 40px;
+      color: black;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: black;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+    }
+
+    #nextBtn {
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #f9b7f7;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background 0.3s ease;
+    }
+
+    #nextBtn:hover {
+      background-color: #e89ee6;
+    }
+
+    #nextBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #f9b7f7;
+      color: black;
+      font-size: 20px;
+    }
+
+    td {
+      font-size: 18px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      #nextBtn {
+        font-size: 14px;
+        padding: 8px 16px;
+      }
+
+      th, td {
+        padding: 12px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>Leaderboard - Game: {{ game.code }}</h1>
+    <button id="nextBtn" {% if game.current_q_index >= game.quiz.questions.count %}disabled{% endif %}>Next</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for player in leaderboard %}
+      <tr>
+        <td>{{ player.nickname }}</td>
+        <td>{{ player.score }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <script>
+    const gameCode = "{{ game.code }}";
+    const nextBtn = document.getElementById("nextBtn");
+
+    nextBtn.addEventListener("click", () => {
+      fetch(`/game/${gameCode}/next_question/`)
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === "next_question") {
+            window.location.href = `/game/${gameCode}/host_screen/`;
+          } else if (data.status === "end_game") {
+            window.location.href = `/game/${gameCode}/end_game/`;
+          }
+        })
+        .catch(error => console.error('Error moving to next question:', error));
+    });
+  </script>
+</body>
+</html>

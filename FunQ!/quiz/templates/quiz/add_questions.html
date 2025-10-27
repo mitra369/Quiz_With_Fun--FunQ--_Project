@@ -1,0 +1,81 @@
+{% block title %}Add Questions - {{ quiz.title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ quiz.title }} - Add Questions</h1>
+
+    <form id="question-form-container" method="POST">
+        {% csrf_token %}
+        <!-- Initial Question Form -->
+        <div class="question-form" id="question-form-1">
+            <label for="question">Question</label>
+            <input type="text" name="question" id="question_1" required><br>
+
+            <label for="time_limit">Time Limit (seconds)</label>
+            <input type="number" name="time_limit" id="time_limit_1" required><br>
+
+            <label for="points">Points</label>
+            <input type="number" name="points" id="points_1" required><br>
+
+            <h3>Options</h3>
+            {% for i in range_options %}
+                <label for="option_{{ i }}_1">Option {{ i }}</label>
+                <input type="text" name="option_{{ i }}_1" id="option_{{ i }}_1" required><br>
+            {% endfor %}
+
+            <label for="correct_option">Correct Option</label>
+            <select name="correct_option_1" id="correct_option_1" required>
+                {% for i in range_options %}
+                    <option value="option_{{ i }}">Option {{ i }}</option>
+                {% endfor %}
+            </select><br>
+
+            <!-- Remove Question Button -->
+            <button type="button" class="remove-btn" onclick="removeForm(1)">Remove Question</button><br><br><br><br><br>
+        </div>
+
+        <!-- Add More Questions Button -->
+        <button type="button" id="add-more-btn">Add More Questions</button><br><br><br><br><br>
+
+        <!-- Submit Button -->
+        <button type="submit" name="add_question">Submit All Questions</button>
+    </form>
+
+    <script>
+        let formCount = 1;  // Keep track of how many forms we've added.
+
+        // Add more questions functionality
+        document.getElementById('add-more-btn').addEventListener('click', function() {
+            // Increment form count to ensure unique IDs for the new form
+            formCount++;
+
+            // Clone the first form and update its ID and the name attributes
+            var formClone = document.getElementById('question-form-1').cloneNode(true);
+
+            // Update IDs and name attributes for the new form
+            formClone.id = 'question-form-' + formCount;
+            formClone.querySelectorAll('input').forEach(function(input) {
+                input.id = input.id.replace('1', formCount);  // Replace '1' with the current form count
+                input.name = input.name.replace('1', formCount);  // Replace '1' with the current form count
+            });
+            formClone.querySelector('select').id = 'correct_option_' + formCount;
+            formClone.querySelector('select').name = 'correct_option_' + formCount;
+
+            // Update remove button functionality
+            const removeButton = formClone.querySelector('.remove-btn');
+            removeButton.setAttribute('onclick', `removeForm(${formCount})`);
+
+            // Append the cloned form to the form container
+            document.getElementById('question-form-container').insertBefore(formClone, document.getElementById('add-more-btn'));
+        });
+
+        // Remove question form functionality
+        function removeForm(formId) {
+            // Remove the form by its ID
+            const formToRemove = document.getElementById('question-form-' + formId);
+            formToRemove.remove();
+
+            // Adjust the formCount if necessary
+            formCount--;
+        }
+    </script>
+{% endblock %}

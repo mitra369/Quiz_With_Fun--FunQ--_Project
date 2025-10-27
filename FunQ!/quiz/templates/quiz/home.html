@@ -1,0 +1,104 @@
+<!-- 
+
+ {% load static %}
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Welcome to Quiz Game</h1>
+    </header>
+    <main>
+        <div class="auth-links">
+            <a href="{% url 'quiz:login' %}">Login</a> | <a href="{% url 'quiz:signup' %}">Sign Up</a>
+        </div>
+    </main>
+</body>
+</html>
+
+
+ {% load static %}
+ -->
+
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="{% static 'images/FunQ.png' %}" alt="FunQ! Logo"/>
+      </div>
+      <nav>
+        <a href="#">Contact</a>
+        <a href="{% url 'quiz:login' %}">Log in</a>
+        <a href="{% url 'quiz:signup' %}" class="signup">Sign Up</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Welcome to <span class="brand">FunQ!</span></h1>
+      <section class="mission-vision">
+        <div class="card">
+          <h2>MISSION:</h2>
+          <p>
+            FunQ! is dedicated to making learning fun and engaging through interactive quizzes that inspire users to challenge themselves and grow their knowledge in a dynamic, real-time environment.
+          </p>
+        </div>
+        <div class="divider"></div>
+        <div class="card">
+          <h2>VISION:</h2>
+          <p>
+            We aim to build a global community of learners, where people of all ages can enjoy personalized, competitive learning experiences and connect through the joy of quizzes.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="contact-section">
+        <div>
+          <h3>Contact</h3>
+          <p>
+            Nafiullah Khan Siam<br/>
+            Dept. of CSE<br/>
+            Jashore University of Science and Technology
+          </p>
+        </div>
+        <div>
+          <br/>
+          <p>
+            Sourov Hossain<br/>
+            Dept. of CSE<br/>
+            Jashore University of Science and Technology
+          </p>
+        </div>
+        <div>
+          <br/>
+          <p>
+            Antu Miitra<br/>
+            Dept. of CSE<br/>
+            Jashore University of Science and Technology
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        FunQ! © 2025. All Rights Reserved
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

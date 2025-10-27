@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Join Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("{% static 'images/lobby-bg.jpg' %}") no-repeat center center / cover;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      background: #ff99cc;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background .3s;
+    }
+
+    button:hover {
+      background: #ff3385;
+    }
+
+    p.error {
+      margin-top: 10px;
+      color: #b00020;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Join Game</h1>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="game_code" placeholder="Enter game code" required>
+      <input type="text" name="nickname" placeholder="Enter your nickname" required>
+      <button type="submit">Join Game</button>
+    </form>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <footer>
+      <p>&copy; 2025 FunQ!</p>
+    </footer>
+  </div>
+</body>
+</html>

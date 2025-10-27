@@ -1,0 +1,131 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>End Game</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: url("{% static 'images/tropical-beach.jpg' %}") no-repeat center center / cover;
+      min-height: 100vh;
+      padding: 40px;
+      color: black;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: black;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+    }
+
+    h3 {
+      font-size: 20px;
+      margin-bottom: 30px;
+      color: black;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    th, td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      font-size: 18px;
+    }
+
+    th {
+      background-color: #f9b7f7;
+      color: black;
+      font-size: 20px;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #f9b7f7;
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background 0.3s ease;
+    }
+
+    a:hover {
+      background-color: #e89ee6;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+
+      th, td {
+        padding: 12px;
+        font-size: 16px;
+      }
+
+      a {
+        font-size: 14px;
+        padding: 8px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Game Over! Here are the final scores:</h1>
+  <h3>Game Code: {{ game.code }}</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for player in leaderboard %}
+      <tr>
+        <td>{{ player.nickname }}</td>
+        <td>{{ player.score }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="{% url 'quiz:dashboard' %}">Go back to dashboard</a>
+</body>
+</html>
